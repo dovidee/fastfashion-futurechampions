@@ -1,0 +1,109 @@
+/// Report Appendix H: item rows and customers per sampling bucket (last character of the hashed customer ID). Sampling buckets, not geographic locations.
+table buckets
+	lineageTag: 8c060fd6-9e27-481f-a53f-36675b80e794
+
+	measure 'Bucket customers' = SUM(buckets[customers])
+		formatString: #,0
+		lineageTag: d65f139f-2ee3-4b5e-952d-b19473954117
+
+	measure 'Bucket rows' = SUM(buckets[item_rows])
+		formatString: #,0
+		lineageTag: b71d97bf-9c6b-4251-8f43-c2a146795183
+
+	measure 'Customer deviation from even share' = IF(HASONEVALUE(buckets[bucket]), SUM(buckets[customers_deviation]))
+		formatString: +0.00%;-0.00%;0.00%
+		lineageTag: b1afa92b-588b-4c59-84c6-4305c5b5e9df
+
+	measure 'Bucket tile' = IF(HASONEVALUE(buckets[bucket]), FORMAT(SUM(buckets[customers]), "#,0"))
+		lineageTag: fbb07bd0-2a18-40ca-964a-f68069e8ad19
+
+	measure 'Sample customers' = CALCULATE([Bucket customers], buckets[sample_status] = "Sample (bucket 0)")
+		formatString: #,0
+		lineageTag: a2c6ad09-403e-418a-9657-3abf57a0d937
+
+	measure 'Sample item rows' = CALCULATE([Bucket rows], buckets[sample_status] = "Sample (bucket 0)")
+		formatString: #,0
+		lineageTag: 82939a5a-20ae-4e1c-a769-9fac8172e991
+
+	column bucket
+		dataType: string
+		lineageTag: 8288409f-951a-4506-8715-b6217396ba76
+		summarizeBy: none
+		sourceColumn: bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column tile_row
+		dataType: int64
+		displayOrdinal: 1
+		lineageTag: 569ad9d2-dae0-431e-98fb-d8f0b812e019
+		summarizeBy: none
+		sourceColumn: tile_row
+
+		annotation SummarizationSetBy = Automatic
+
+	column tile_column
+		dataType: int64
+		displayOrdinal: 2
+		lineageTag: d17175c3-be34-4b1b-8277-c93988bd33b6
+		summarizeBy: none
+		sourceColumn: tile_column
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_rows
+		dataType: int64
+		displayOrdinal: 3
+		lineageTag: a6831de3-93a4-4b05-abf2-6e0e2eba04ed
+		summarizeBy: none
+		sourceColumn: item_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		displayOrdinal: 4
+		lineageTag: 148b26a7-0d49-43e9-993f-8eb79f500097
+		summarizeBy: none
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column rows_deviation
+		dataType: double
+		displayOrdinal: 5
+		lineageTag: 3c5463d7-d91b-48c4-988e-3d3ff719768c
+		summarizeBy: none
+		sourceColumn: rows_deviation
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers_deviation
+		dataType: double
+		displayOrdinal: 6
+		lineageTag: 5e8ca769-93ff-49e9-b080-49f21f8d96d7
+		summarizeBy: none
+		sourceColumn: customers_deviation
+
+		annotation SummarizationSetBy = Automatic
+
+	column sample_status
+		dataType: string
+		displayOrdinal: 7
+		lineageTag: 28c9b47a-c63f-4fe4-8273-9cff3ace7830
+		summarizeBy: none
+		sourceColumn: sample_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition buckets = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("bZO7TgMxEEV/JUoFEqB5emZ+goYyoggkNICgCP+P1x47iN1itdZKPr4+c/dw2MP+bo/jCUf15YuLtfc9PABQQRprIfW6fjp+fn+cdzcvP6/v58sObvfPd4fJocYKEqDGClm+NpSzTiwXq+vHr8vu4+t4Op8ag5LBCwewFC0LQ4tqZ6DWEIkrgLFGcCKkxbBiwg2BKOPsyrCxBm6Z/kFk3KNBVMOwQ2K4QFUYQUAd1wxNRvfhRM1jZej0SRQyGIgbjJL7uTs1sM647lP0VANotuHDEiEZA5tKF7drDCYea0bzNcRHhg5R4y4VZA4UlCawui5rSIzB9smII/ckMU+vI/WZKnjDyDEhnEkK94ag/Ulio3HAW5N5yf1dSbC1Hi0tg9zHEj4Ex8ZVXsfu1lMwpD6XenT2FEhm37BS1oxTMlKHBvV/z3GWU6XgHIyTrCHnhGRBori0INqu1JSOeojQhou3BGQ9ICB90vVXjWtjgeC/judf", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [bucket = _t, tile_row = _t, tile_column = _t, item_rows = _t, customers = _t, rows_deviation = _t, customers_deviation = _t, sample_status = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"bucket", type text}, {"tile_row", Int64.Type}, {"tile_column", Int64.Type}, {"item_rows", Int64.Type}, {"customers", Int64.Type}, {"rows_deviation", type number}, {"customers_deviation", type number}, {"sample_status", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

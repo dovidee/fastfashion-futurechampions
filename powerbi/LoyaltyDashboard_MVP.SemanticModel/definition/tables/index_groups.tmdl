@@ -1,0 +1,73 @@
+/// Revenue and units by H&M index group (Ladieswear, Divided, Menswear, Sport, Baby/Children), sample of 84,780 customers. Totals equal the monthly table.
+table index_groups
+	lineageTag: c6b4d6ab-1ca4-4203-9a42-e097d0711968
+
+	measure 'Group revenue (NOK)' = SUM(index_groups[revenue_nok])
+		formatString: #,0
+		lineageTag: 853803cd-2ad1-406a-bed9-cf6417173843
+
+	measure 'Group share of revenue' = DIVIDE(SUM(index_groups[revenue_nok]), CALCULATE(SUM(index_groups[revenue_nok]), ALL(index_groups)))
+		formatString: 0.0%
+		lineageTag: d84503a8-ef18-4fd7-b28d-97aaf72e0bd9
+
+	measure 'Group units' = SUM(index_groups[units])
+		formatString: #,0
+		lineageTag: 4d974ed1-27b4-4d14-bfab-fc8f9b28ad34
+
+	column index_group
+		dataType: string
+		lineageTag: 7611a4ca-2aed-415d-b990-f9647176310a
+		summarizeBy: none
+		sourceColumn: index_group
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_nok
+		dataType: double
+		displayOrdinal: 1
+		lineageTag: 666360dc-2dfb-4803-894c-3b5fcdec9d08
+		summarizeBy: none
+		sourceColumn: revenue_nok
+
+		annotation SummarizationSetBy = Automatic
+
+	column units
+		dataType: int64
+		displayOrdinal: 2
+		lineageTag: 1f8b1566-a61f-4283-9795-a6e0d46e4094
+		summarizeBy: none
+		sourceColumn: units
+
+		annotation SummarizationSetBy = Automatic
+
+	column articles
+		dataType: int64
+		displayOrdinal: 3
+		lineageTag: 3fa608df-c434-4fd3-9ed0-d77d956bde85
+		summarizeBy: none
+		sourceColumn: articles
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		isHidden
+		displayOrdinal: 4
+		lineageTag: f6bc0864-9cbd-46d9-930c-92d1b8141acc
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition index_groups = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("PY2xCgIxEER/RVIfMZvdzSatWmpleVxxkoABOeUUxb+XZMFuZngzM47mOOdanp8yr2bYGA8hYgpeLDQLXiRiaBIpkGZmGjajOdR3zSW3JCRE5OQtNkcEhL6T6Cn2Va2cyvI/AklEIbHt4wCOIDWVSPROK+fHfX3pFjBxBOVFQHQ5APdTxXfz5bvdX+str2VpeWQnLM5Sb5Eo7Z1zvc5mmn4=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [index_group = _t, revenue_nok = _t, units = _t, articles = _t, sort_order = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"index_group", type text}, {"revenue_nok", type number}, {"units", Int64.Type}, {"articles", Int64.Type}, {"sort_order", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

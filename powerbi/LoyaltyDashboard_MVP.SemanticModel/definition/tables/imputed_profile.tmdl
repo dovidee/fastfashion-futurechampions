@@ -1,0 +1,64 @@
+table imputed_profile
+	lineageTag: 7ca6c351-4cbf-4102-9ffe-3e91ab78661a
+
+	measure 'Profile customers' = IF(HASONEVALUE(imputed_profile[imputation]) && HASONEVALUE(imputed_profile[attribute]), SUM(imputed_profile[customers]))
+		formatString: #,0
+		lineageTag: 2d8252cf-1934-4938-bd4c-8ae6c970709a
+
+	measure 'Estimated values' = IF(HASONEVALUE(imputed_profile[imputation]), SUM(imputed_profile[estimated_values]))
+		formatString: #,0
+		lineageTag: b5931e9e-c964-46af-a3e2-aacde4b6545c
+
+	column imputation
+		dataType: string
+		lineageTag: 3c486f67-2c4f-4913-855d-474ec06f2744
+		summarizeBy: none
+		sourceColumn: imputation
+
+		annotation SummarizationSetBy = Automatic
+
+	column attribute
+		dataType: string
+		displayOrdinal: 1
+		lineageTag: 2bf4aa37-ff7c-43ed-b29b-7da586205061
+		summarizeBy: none
+		sourceColumn: attribute
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: string
+		displayOrdinal: 2
+		lineageTag: 62c8cbdd-5cb9-4dd9-a621-493f2a41acf7
+		summarizeBy: none
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		displayOrdinal: 3
+		lineageTag: 83bb0a81-bb8b-49cd-8f43-0aab6662418f
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_values
+		dataType: int64
+		displayOrdinal: 4
+		lineageTag: 180019aa-430e-48ad-9b66-aa6a5db7d5c0
+		sourceColumn: estimated_values
+
+		annotation SummarizationSetBy = Automatic
+
+	partition imputed_profile = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("pZRPb4MgGIe/CvHcJfxVOS5LetsOvTY9qGOtiUoDuGXffry0i2tTorgT8ZXnx+sjsN9nryTbZC/dWCPrKjda//TcuPZToQaKveprZXyxKCUt/ciIyA6bh9xWm16ZO47BPBxDdurYWmcq1+oBDdqhRvfnTjn17l+KkgIh+ERvK3sKU9UX4G8afVwqT1BBdqxtY9ozxAEpCBZ+zAsSjdipRvmvtb9BoY56PbhT9w3909v+F+FGHceuMiGAypwzCMLlJYUuFy6CQBrjZoXTZOEchmKiU4VjiUG4yKMRs8KhBZqI3wn3y8Ofu/51tlx44AiLcY+FQ5fRpeaE06BtotOFSxCexyNSdjhbu8NlEHc9qXy5cPL3ZPB04TxZeAG68ET/80rhK4Sz2/5XCadB3PWkisXCSbjDsYhxs1eKSBUe4JxPdPIOL1lIkNGIFOFipfCch53nmzj8AA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [imputation = _t, attribute = _t, value = _t, customers = _t, estimated_values = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"imputation", type text}, {"attribute", type text}, {"value", type text}, {"customers", Int64.Type}, {"estimated_values", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

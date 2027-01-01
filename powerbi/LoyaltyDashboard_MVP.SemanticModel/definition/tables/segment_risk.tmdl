@@ -1,0 +1,150 @@
+/// Report Part 2a, Table 3: segments on the test set (16,078 customers), cutoff 24 Jun 2020, inactive = no purchase in the next 90 days.
+table segment_risk
+	lineageTag: f2597688-1045-484c-941a-46edc59901ed
+
+	measure 'Test customers' = SUM(segment_risk[customers])
+		formatString: #,0
+		lineageTag: f2a779e7-9daa-4b40-a451-6ecebd456e04
+
+	measure 'Actual inactivity' = IF(HASONEVALUE(segment_risk[segment]), SUM(segment_risk[actual_inactivity]))
+		formatString: 0.0%
+		lineageTag: 8653493e-e03f-48a0-98d2-0cd969af5df8
+
+	measure 'Predicted inactivity' = IF(HASONEVALUE(segment_risk[segment]), SUM(segment_risk[predicted_inactivity]))
+		formatString: 0.0%
+		lineageTag: 4620f102-5a4c-436b-b914-18251e916f55
+
+	measure 'Mean recency (days)' = IF(HASONEVALUE(segment_risk[segment]), SUM(segment_risk[mean_recency_days]))
+		formatString: #,0.0
+		lineageTag: 9515073f-528c-4a8c-9a8f-05056362d8fc
+
+	measure 'Mean frequency' = IF(HASONEVALUE(segment_risk[segment]), SUM(segment_risk[mean_frequency]))
+		formatString: #,0.00
+		lineageTag: aa61b9ad-e044-421e-ae55-9c22d34e0f99
+
+	measure 'Mean monetary value (NOK)' = IF(HASONEVALUE(segment_risk[segment]), SUM(segment_risk[mean_monetary_nok]))
+		formatString: #,0
+		lineageTag: 6bd379a2-4d2b-42a3-92ad-8f34014773ff
+
+	measure 'Predicted inactive customers' = SUM(segment_risk[predicted_inactive_customers])
+		formatString: #,0
+		lineageTag: c5027c79-4b2f-4285-a155-94e9068db176
+
+	measure 'One-time buyers (pre-cutoff)' = SUM(segment_risk[one_time_buyers])
+		formatString: #,0
+		lineageTag: 8d7354d2-55a1-481e-b1e7-2624598ac293
+
+	measure 'Inactive one-time buyers' = IF(HASONEVALUE(segment_risk[segment]), SUM(segment_risk[inactive_one_time_share]))
+		formatString: 0.0%
+		lineageTag: 942dafa1-879e-4996-aca6-19bd149394f0
+
+	column segment
+		dataType: string
+		lineageTag: b5ab12a4-fe2d-4ecf-9a86-b48a156894f4
+		summarizeBy: none
+		sourceColumn: segment
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		displayOrdinal: 1
+		lineageTag: 9461c5f9-7e54-42b1-9b1d-970dd639d671
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		displayOrdinal: 2
+		lineageTag: c79d3204-4203-4d99-a5cd-1d1e379f394d
+		summarizeBy: none
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_recency_days
+		dataType: double
+		displayOrdinal: 3
+		lineageTag: 5c7d0796-d45c-406f-b457-dd6f8fed3a80
+		summarizeBy: none
+		sourceColumn: mean_recency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_frequency
+		dataType: double
+		displayOrdinal: 4
+		lineageTag: 58df7eb8-3630-4702-bc83-05ddfe6da558
+		summarizeBy: none
+		sourceColumn: mean_frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_monetary_nok
+		dataType: double
+		displayOrdinal: 5
+		lineageTag: 8d6790ed-c316-46bf-8a7d-37ee657d7ff7
+		summarizeBy: none
+		sourceColumn: mean_monetary_nok
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_inactivity
+		dataType: double
+		displayOrdinal: 6
+		lineageTag: 8831276f-c0d0-41c8-9939-4052db0d8b7c
+		summarizeBy: none
+		sourceColumn: actual_inactivity
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_inactivity
+		dataType: double
+		displayOrdinal: 7
+		lineageTag: 62efafe6-a2f2-4fa4-a238-b04b15cfacc6
+		summarizeBy: none
+		sourceColumn: predicted_inactivity
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_inactive_customers
+		dataType: int64
+		displayOrdinal: 8
+		lineageTag: 1ae5fa9c-1904-42a7-be3a-4d2561ade31c
+		summarizeBy: none
+		sourceColumn: predicted_inactive_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column one_time_buyers
+		dataType: int64
+		displayOrdinal: 9
+		lineageTag: ea85474f-8d2a-4e29-96cf-e44e1f962cc4
+		summarizeBy: none
+		sourceColumn: one_time_buyers
+
+		annotation SummarizationSetBy = Automatic
+
+	column inactive_one_time_share
+		dataType: double
+		displayOrdinal: 10
+		lineageTag: b4951bd4-1f49-4ce0-867c-6f3cae700ff0
+		summarizeBy: none
+		sourceColumn: inactive_one_time_share
+
+		annotation SummarizationSetBy = Automatic
+
+	partition segment_risk = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("RY4xDsIwDEWvgjJXURw7jTOzInGAqkMolUCitKJ04PbYSRGD9WP7++V3nTne8rTc5+dqGgNSocUoEp1lnZB1KMpEwUKQl7NIUBVJHZBgPwXrTN905jwMeRVkfhwu22d8KdpLteCS2nwSo4wslhaILVZ0pF2jbkJgjeI91ymHWPinvKzj9TBs63ueKl4zEqL+QizRShpSSGyl5XKf/M6Jfze635LQ9P0X", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [segment = _t, sort_order = _t, customers = _t, mean_recency_days = _t, mean_frequency = _t, mean_monetary_nok = _t, actual_inactivity = _t, predicted_inactivity = _t, predicted_inactive_customers = _t, one_time_buyers = _t, inactive_one_time_share = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"segment", type text}, {"sort_order", Int64.Type}, {"customers", Int64.Type}, {"mean_recency_days", type number}, {"mean_frequency", type number}, {"mean_monetary_nok", type number}, {"actual_inactivity", type number}, {"predicted_inactivity", type number}, {"predicted_inactive_customers", Int64.Type}, {"one_time_buyers", Int64.Type}, {"inactive_one_time_share", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

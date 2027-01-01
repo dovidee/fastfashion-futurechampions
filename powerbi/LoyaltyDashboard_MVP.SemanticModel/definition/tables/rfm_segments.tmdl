@@ -1,0 +1,97 @@
+table rfm_segments
+	lineageTag: 950b07b6-da35-47b9-b87d-ad92e80953a4
+
+	measure 'Segment customers' = IF(HASONEVALUE(rfm_segments[imputation]) && HASONEVALUE(rfm_segments[outlier_scenario]) && HASONEVALUE(rfm_segments[bulk_scenario]), SUM(rfm_segments[customers]))
+		formatString: #,0
+		lineageTag: 41fced97-2018-4c04-af7b-cb73facf6289
+
+	measure 'Mean days since last purchase' = IF(HASONEVALUE(rfm_segments[imputation]) && HASONEVALUE(rfm_segments[outlier_scenario]) && HASONEVALUE(rfm_segments[bulk_scenario]), SUM(rfm_segments[mean_days_since_last_purchase]))
+		formatString: #,0.0
+		lineageTag: 4b8247ab-16eb-481f-adca-cd3c0219db82
+
+	measure 'Mean spend (NOK)' = IF(HASONEVALUE(rfm_segments[imputation]) && HASONEVALUE(rfm_segments[outlier_scenario]) && HASONEVALUE(rfm_segments[bulk_scenario]), SUM(rfm_segments[mean_spend_nok]))
+		formatString: #,0
+		lineageTag: bcbb4722-3530-429d-a3dd-903f26078483
+
+	measure 'Mean orders' = IF(HASONEVALUE(rfm_segments[imputation]) && HASONEVALUE(rfm_segments[outlier_scenario]) && HASONEVALUE(rfm_segments[bulk_scenario]), SUM(rfm_segments[mean_orders]))
+		formatString: #,0.00
+		lineageTag: ab8f21a5-b5b6-42f0-adfa-4213f95baff8
+
+	column outlier_scenario
+		dataType: string
+		lineageTag: b5bab6b8-29e1-4e2e-8e77-cbb39ddbf355
+		summarizeBy: none
+		sourceColumn: outlier_scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column bulk_scenario
+		dataType: string
+		displayOrdinal: 1
+		lineageTag: f0dcac78-fedc-447e-9ff2-9816ff874c84
+		summarizeBy: none
+		sourceColumn: bulk_scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column imputation
+		dataType: string
+		displayOrdinal: 2
+		lineageTag: 6749d7eb-d4a7-4009-aa48-b3604ba7d8ae
+		summarizeBy: none
+		sourceColumn: imputation
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		displayOrdinal: 3
+		lineageTag: 7f0e07ac-f283-449d-bf14-d0e923905b6c
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		displayOrdinal: 4
+		lineageTag: 88d8bccd-c18a-4ed5-9246-081f3a41a1a9
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_days_since_last_purchase
+		dataType: double
+		displayOrdinal: 5
+		lineageTag: 72ed19ca-fdf2-4060-ae51-38e3936eae24
+		sourceColumn: mean_days_since_last_purchase
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_spend_nok
+		dataType: double
+		displayOrdinal: 6
+		lineageTag: ec94211a-711e-4a33-bb7d-ee492347cfc5
+		sourceColumn: mean_spend_nok
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_orders
+		dataType: double
+		displayOrdinal: 7
+		lineageTag: 980dbe70-880e-4564-ba54-1cd09c6b1013
+		sourceColumn: mean_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	partition rfm_segments = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("tdZLT8JAFAXgv2JYk0nvax5rtxqXLgiLiiQQUYjA/3ceRMJCHcxh0+mkyen52uS2s9nkeX1Y3W2Ph816+bmfTNv+5bh5y+ePlA/3q/F9t95+lIucgre8huB8XtIQkwv5hMyJTObTjriHcbdfvpYsYS95NU2uXAjJOy1ZzrQv6mmxGPe52bjJG6FgXKuQS2UlMxfLfZza33mMlTJOymCpYKWCkwpYqlip4qQKlhpWajipYaR5+/NQ8sqlYMy40m8wrUVJnGh34tlL0Q/Fm2PKMwtqjpuXutMuyBwDSSVbex0p1absuC+R4WKGihkuFrhYoGKBixUuVqhY4WKDiw0qtn+JS0L371QegqViag1VuE3EPA97487cgaSOaT9UpqVYxyo59d1pl1zNX5HKTZUbLJ4Gf7KuRMZyGcplOFewXIFyBc5VLFehXIVzDcs1KNdQ3F//s4ZsLuLQxESxibP8ishvNSXzvqqpqWM4DWjVawIv4ZIGOsHr1Od0epSxuyXj4YyG8y3ggocLGi63gCsermi43gJueLih4XYdfP4F", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [outlier_scenario = _t, bulk_scenario = _t, imputation = _t, segment = _t, customers = _t, mean_days_since_last_purchase = _t, mean_spend_nok = _t, mean_orders = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"outlier_scenario", type text}, {"bulk_scenario", type text}, {"imputation", type text}, {"segment", type text}, {"customers", Int64.Type}, {"mean_days_since_last_purchase", type number}, {"mean_spend_nok", type number}, {"mean_orders", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

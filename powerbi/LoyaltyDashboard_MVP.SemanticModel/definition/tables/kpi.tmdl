@@ -1,0 +1,45 @@
+table kpi
+	lineageTag: 711e8cbf-2333-40aa-8b95-14e30bd2f185
+
+	measure 'Total customers' = SUM(channel_usage[customers])
+		formatString: #,0
+		lineageTag: 695cf068-af9b-4aa4-bfb9-bf7f5a0d8576
+
+	measure 'One-time buyers' = SUM(channel_usage[one_time_buyers])
+		formatString: #,0
+		lineageTag: ff9dd334-8fd0-4537-b893-41c439a157cb
+
+	measure 'Repeat customers' = [Total customers] - [One-time buyers]
+		formatString: #,0
+		lineageTag: ec4d5920-f188-4b04-b77b-34b96dc35e1d
+
+	measure 'Repeat purchase rate' = DIVIDE([Repeat customers], [Total customers])
+		formatString: 0.0%
+		lineageTag: e5c25a24-6518-45ad-96b2-2811d1b7e9c0
+
+	column customers
+		dataType: int64
+		lineageTag: 9821feb5-97a9-43a7-a482-f71296530628
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column one_time_buyers
+		dataType: int64
+		displayOrdinal: 1
+		lineageTag: bfac7e65-9c54-475e-9859-2746e7b93593
+		sourceColumn: one_time_buyers
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpi = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WsjAxtzBQ0lEyMrcwNVKKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [customers = _t, one_time_buyers = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"customers", Int64.Type}, {"one_time_buyers", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,283 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "winCampaign",
+  "position": {
+    "x": 20,
+    "y": 520,
+    "z": 6000,
+    "height": 176,
+    "width": 620
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Campaign: “We'd love to see you again”",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#6E5D60",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Who: ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#6E5D60",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "one-time buyers in the Occasional segment, 2,285 in the test set; 85.7% of them did not buy again within 90 days.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#6E5D60"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "What: ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#6E5D60",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "a personal message with picks from the department they bought from before, plus 14 days of early access to new arrivals for club members.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#6E5D60"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Measure: ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#6E5D60",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "reactivation rate, the share of contacted customers who buy within 90 days, against a random control group that is not contacted.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#6E5D60"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Keep in mind: ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#6E5D60",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "the data overlaps COVID-19 store closures, and 90 days without a purchase is not permanent churn.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#6E5D60"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EADCCB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5C0017'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "86D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

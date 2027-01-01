@@ -1,0 +1,42 @@
+table departments
+	lineageTag: 77678d4c-3c8b-4018-a45d-584878fec79e
+
+	measure 'Department revenue (NOK)' = SUM(departments[revenue_nok])
+		formatString: #,0
+		lineageTag: a5e149d0-001c-4b25-9433-b0a8a6c68a37
+
+	column department
+		dataType: string
+		lineageTag: bd06d9b6-c404-4b1f-b95d-40bf687e5503
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_nok
+		dataType: double
+		displayOrdinal: 1
+		lineageTag: f4b1e7d0-0dc5-48d1-824e-7e93ca3be056
+		sourceColumn: revenue_nok
+
+		annotation SummarizationSetBy = Automatic
+
+	column units
+		dataType: int64
+		displayOrdinal: 2
+		lineageTag: 41e72d59-8f9e-467e-8d5e-6027227516ef
+		sourceColumn: units
+
+		annotation SummarizationSetBy = Automatic
+
+	partition departments = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("TZDLTgMxDEV/ZTRrFMVO/NpWsIFKLMqu6mJUAopEH5ppKfw9SaZAl06Or4+9Xvcv4+E8pbG/6xEDg/ngoBTgLZL1m7t1/7TPp0saGuIpBlN2WgozirERq0ve/REoJsYOawhF9nPI/ZimqT6xFADZWSnYgoX2vfioFq1Fg6iAkyYRDHwDHtM4pe8GiASvsQ0wMpkVns+/jgCRBGg2wKByFUj7vOuu2zYT8CCk3nEpInqdB90QZT8Q9i2IAOMc9PB1rLvkz9Qt8/49jbl6q6I3xnY7IeJwY929DfttdVdGQtU2UTD4eAsthilvKxSVLVqDDIrX//1StRKIwCaOqnYwkvmAtbur09kTMsz3YSvnbv/L4TWnqVsdD+OpW4xDTSJFKUYu1iSPkfrN5gc=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [department = _t, revenue_nok = _t, units = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"department", type text}, {"revenue_nok", type number}, {"units", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

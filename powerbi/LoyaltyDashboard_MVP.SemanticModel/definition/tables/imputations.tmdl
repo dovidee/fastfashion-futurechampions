@@ -1,0 +1,13 @@
+/// Imputation list M1 to M5 for one slicer that filters rfm_segments, imputed_profile and imputed_customers
+table imputations
+	lineageTag: efa17bfa-02e5-4899-b518-c451928322c0
+
+	column imputation
+		lineageTag: 93f41d64-86e7-4cd0-8b20-6fa89c1a7c01
+		isNameInferred
+		sourceColumn: rfm_segments[imputation]
+
+	partition imputations = calculated
+		mode: import
+		source = DISTINCT(rfm_segments[imputation])
+

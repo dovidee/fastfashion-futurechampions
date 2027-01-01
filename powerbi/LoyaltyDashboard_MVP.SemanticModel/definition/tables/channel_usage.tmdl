@@ -1,0 +1,103 @@
+table channel_usage
+	lineageTag: 4833a079-5edd-4a82-9f54-aed89a68cd3e
+
+	measure 'Customers by channel use' = SUM(channel_usage[customers])
+		formatString: #,0
+		lineageTag: 26b9e95c-5bb2-42de-8713-2e98b3364d79
+
+	measure 'Omnichannel customers' = CALCULATE([Customers by channel use], channel_usage[channel_usage] = "Both channels")
+		formatString: #,0
+		lineageTag: f6a3b7e9-06e8-4609-8db6-7a8b755447f5
+
+	measure 'Omnichannel customer share' = DIVIDE([Omnichannel customers], CALCULATE([Customers by channel use], ALL(channel_usage)))
+		formatString: 0.0%
+		lineageTag: 663f2db0-0d3a-44ab-9a20-14802039bf4f
+
+	measure 'Spend per customer (NOK)' = DIVIDE(SUM(channel_usage[spend_nok]), SUM(channel_usage[customers]))
+		formatString: #,0
+		lineageTag: 97fd15d0-7a5c-4aa1-baad-33408a3f6afb
+
+	measure 'Orders per customer' = DIVIDE(SUM(channel_usage[orders]), SUM(channel_usage[customers]))
+		formatString: 0.0
+		lineageTag: d884b0f0-03c1-442c-94ac-fd9b3b2220da
+
+	measure 'Repeat rate, channel use' = DIVIDE(SUM(channel_usage[customers]) - SUM(channel_usage[one_time_buyers]), SUM(channel_usage[customers]))
+		formatString: 0.0%
+		lineageTag: c78c2549-4648-4260-816c-ac21d20cd200
+
+	measure '90-day inactivity, channel use' = DIVIDE(SUM(channel_usage[inactive_90d]), SUM(channel_usage[assessed_90d]))
+		formatString: 0.0%
+		lineageTag: 67a46713-8248-4a21-96ce-c5338fe9bb56
+
+	column channel_usage
+		dataType: string
+		lineageTag: 8a4c5580-39c8-478a-97d3-0bf4db7006f5
+		summarizeBy: none
+		sourceColumn: channel_usage
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		displayOrdinal: 1
+		lineageTag: e7fa7800-d28a-497c-9fd3-35a8d55fb76b
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column one_time_buyers
+		dataType: int64
+		displayOrdinal: 2
+		lineageTag: 256fdb0b-b686-43b2-ac8d-c4f8614873b8
+		summarizeBy: none
+		sourceColumn: one_time_buyers
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend_nok
+		dataType: double
+		displayOrdinal: 3
+		lineageTag: 9487d624-2394-4a08-bf07-f8352e4c8969
+		summarizeBy: none
+		sourceColumn: spend_nok
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders
+		dataType: int64
+		displayOrdinal: 4
+		lineageTag: c4225a35-d019-4572-b187-12484ba86e67
+		summarizeBy: none
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column inactive_90d
+		dataType: int64
+		displayOrdinal: 5
+		lineageTag: d5c5080e-e41b-4385-a9fd-637856903f4a
+		summarizeBy: none
+		sourceColumn: inactive_90d
+
+		annotation SummarizationSetBy = Automatic
+
+	column assessed_90d
+		dataType: int64
+		displayOrdinal: 6
+		lineageTag: 88efd001-24c9-4324-b78e-f9a8eaf0203b
+		summarizeBy: none
+		sourceColumn: assessed_90d
+
+		annotation SummarizationSetBy = Automatic
+
+	partition channel_usage = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("XY6xCsMwDER/xXgOQZIjWVr7A+0eMoQQSMA40GTp37dWti7idOjeaRzj47i2sGxzrWs5YxdiAoChCWiDCJIgAPW+JhMkawpBSf3CcrY4dWGMz1r2uobzOt5rOGr5eEQNkidMLDehktAYoRe3icTuLlN0Kwkg3cjX9jn3ZS5/UGTNDlVkvuFgxjz0/jojZXIbMzsbB/6VT9MX", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [channel_usage = _t, customers = _t, one_time_buyers = _t, spend_nok = _t, orders = _t, inactive_90d = _t, assessed_90d = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"channel_usage", type text}, {"customers", Int64.Type}, {"one_time_buyers", Int64.Type}, {"spend_nok", type number}, {"orders", Int64.Type}, {"inactive_90d", Int64.Type}, {"assessed_90d", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

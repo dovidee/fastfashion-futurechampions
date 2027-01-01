@@ -1,0 +1,133 @@
+table customer_profiles
+	lineageTag: ff8df00a-6add-44e0-8ec6-bfba8c2dc083
+
+	measure 'Customer spend (NOK)' = IF(CALCULATE(DISTINCTCOUNT(customer_profiles[imputation]), ALLSELECTED(customer_profiles)) = 1 && CALCULATE(DISTINCTCOUNT(customer_profiles[outlier_scenario]), ALLSELECTED(customer_profiles)) = 1 && CALCULATE(DISTINCTCOUNT(customer_profiles[bulk_scenario]), ALLSELECTED(customer_profiles)) = 1, SUM(customer_profiles[spend_nok]))
+		formatString: #,0
+		lineageTag: 4eb422b6-387d-4d8b-b10f-5591f2eb39b9
+
+	measure 'Customer orders' = IF(CALCULATE(DISTINCTCOUNT(customer_profiles[imputation]), ALLSELECTED(customer_profiles)) = 1 && CALCULATE(DISTINCTCOUNT(customer_profiles[outlier_scenario]), ALLSELECTED(customer_profiles)) = 1 && CALCULATE(DISTINCTCOUNT(customer_profiles[bulk_scenario]), ALLSELECTED(customer_profiles)) = 1, SUM(customer_profiles[orders]))
+		formatString: #,0
+		lineageTag: 9c97f334-3e20-4514-a2f1-031b3cdaa8ea
+
+	measure 'Customer days since last purchase' = IF(CALCULATE(DISTINCTCOUNT(customer_profiles[imputation]), ALLSELECTED(customer_profiles)) = 1 && CALCULATE(DISTINCTCOUNT(customer_profiles[outlier_scenario]), ALLSELECTED(customer_profiles)) = 1 && CALCULATE(DISTINCTCOUNT(customer_profiles[bulk_scenario]), ALLSELECTED(customer_profiles)) = 1, SUM(customer_profiles[days_since_last_purchase]))
+		formatString: #,0
+		lineageTag: 5de4cff1-2ac8-4d6c-91fc-57d2f8ef82d2
+
+	measure 'Directory title' = IF(CALCULATE(DISTINCTCOUNT(customer_profiles[imputation]), ALLSELECTED(customer_profiles)) = 1 && CALCULATE(DISTINCTCOUNT(customer_profiles[outlier_scenario]), ALLSELECTED(customer_profiles)) = 1 && CALCULATE(DISTINCTCOUNT(customer_profiles[bulk_scenario]), ALLSELECTED(customer_profiles)) = 1, "Top 10 spenders per segment: " & SELECTEDVALUE(customer_profiles[outlier_scenario]) & ", " & SELECTEDVALUE(customer_profiles[bulk_scenario]), "Select one outlier scenario and one bulk scenario to list customers")
+		lineageTag: ebf199b3-cd82-4e59-a4f8-47e1f94bb0da
+
+	column outlier_scenario
+		dataType: string
+		lineageTag: 4f980a5b-b932-431d-9c70-7a0ccd58964e
+		summarizeBy: none
+		sourceColumn: outlier_scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column bulk_scenario
+		dataType: string
+		displayOrdinal: 1
+		lineageTag: 4a27c070-c4cc-4c4d-a0ed-2b6de3cde407
+		summarizeBy: none
+		sourceColumn: bulk_scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column imputation
+		dataType: string
+		displayOrdinal: 2
+		lineageTag: 40e92cf9-4423-4585-84c8-dbb785507982
+		summarizeBy: none
+		sourceColumn: imputation
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		displayOrdinal: 3
+		lineageTag: 0e28a61c-6d2a-4f81-8817-33802c3e3034
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer
+		dataType: string
+		displayOrdinal: 4
+		lineageTag: 5af9fed0-ab91-4ba1-8892-f3c1a86badec
+		summarizeBy: none
+		sourceColumn: customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column avatar_id
+		dataType: int64
+		displayOrdinal: 5
+		lineageTag: 2ff6c9a6-ca84-48ad-84df-371407bbe9a0
+		sourceColumn: avatar_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend_nok
+		dataType: double
+		displayOrdinal: 6
+		lineageTag: 60ab339d-37a5-49d4-a718-f4908c3e71a3
+		sourceColumn: spend_nok
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders
+		dataType: int64
+		displayOrdinal: 7
+		lineageTag: 1c6e63ff-a0d4-419f-a1bd-b1bbf68e38e4
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_since_last_purchase
+		dataType: int64
+		displayOrdinal: 8
+		lineageTag: 076255cd-2170-49de-a267-9a947437d311
+		sourceColumn: days_since_last_purchase
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_use
+		dataType: string
+		displayOrdinal: 9
+		lineageTag: be410f13-ccbd-4192-b005-60b797e4f59c
+		summarizeBy: none
+		sourceColumn: channel_use
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: string
+		displayOrdinal: 10
+		lineageTag: 81ff545e-8676-4655-89c9-5603e5a4ba02
+		summarizeBy: none
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column club_status
+		dataType: string
+		displayOrdinal: 11
+		lineageTag: ee11a754-dc8a-48fe-8f0f-247bf2d06d3c
+		summarizeBy: none
+		sourceColumn: club_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customer_profiles = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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gGbsHs3YPZoxBpoxCJoxApoxBJqxezRj92jGCGjGztGMIdCMIdBM3KOZQKCZQKCZuEczwUAzgUEz8Y5m4h3NBATNxD2aiXs0EwA0E/doJu7RTADQTLyjmbhHMwFAM3GPZuIezQQDzQQEzQQBzQQCzcQ9mol7NBMENBPnaCYQaCYQaKbu0Uwh0Ewh0Ezdo5lioJnCoJl6RzP1jmYKgmbqHs3UPZopAJqpezRT92imAGim3tFM3aOZAqCZukczdY9mioFmCoJmioBmCoFm6h7N1D2aKQKaqXM0Uwg0U89o9mW3gtf/AWkrrMwpYpqqBRtOu1iEX1H/b5WRnjMGbYNp4xjWvlycmdMaDLX+M0miFTWtzqH1L+RnRpUlqnAQ2yxz15STZw7vk1OX5kMSY+sOaBJ0Sn2o7pPRTpp2ZAvpsV+ltcsZTVCtF4a0MxPnvqNPlwxqwhJNB8LaZdmZQe0sal1eQ2idaaz12LCu+Lph6dYj28EvxpTlOBXycfM/WU3usv5jeDa2kEjaujL8HR1PeaWc45IthtgXFsmxN5rd4IeNx5LuEJKWkJx0qSu1jEYyrr32XwrLC3ZQycvdKaXRreRiTn1OSFkqdZK69DLNIa1dD50T0ha5dUfLvYmyhRxu+WmHkKl39Y45yXIJVVtYl+to+saQubddjVnL0q8vh+EWzzuEtIOI2xX0+TovJGuj/zkha3+ZE5XYEM5CVnK0X8bQj+/55tlOSCs2h90k1wr5cgUXY1x0fX6B20eT4ti4KO8U1fAotajtlVS73J2SDyk7heR+I+b6hcWRngQk2SmkPeLQXku1sqjhQlhbDM8Nqr1xLGWlpbFktB8wOT07Y90palp+NCfH0K6aNsp5zTf354bM/X0kpRSWFxj5VNNY2msFleVilOT5VVUavxwg3ilp7W+gSTTZaJqD5Lq20Z0Z1Na1tNv7dI3rQWtc+x3vlzkJQOkIROkIR+kIROkIQOkITukIRekITekIROkIROkIQekISekIQekIQekIQekIQekIQekIQekIQekIQekIR+kIQekIQekIRekIR+kIQekIQOkIRukIRekIROkYQOkYROkYR+kYROkYQOkYTukYRekYTekYROkYROkYQekYSekYQekYQekYQekYQekYQekYQekYQekYQekYR+kYQekYQekYRekYR+kYQekYQOkYRukYRekYROkEQOkEROkER+kEROkEQOkETukERekETekEROkEROkEQekESekEQekEQekEQekEQekEQekEQekEQekEQekER+kEQekEQekERekER+kEQekEQOkERukERekEROkUQOkUROkUR+kUROkUQOkUTukURekUTekUROkUROkUQekUSekUQekUQekUQekUQekUQekUQekUQekUQekUR+kUQekUQekURekUR+kUQekUQOkURukURel0d6X75/8A", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [outlier_scenario = _t, bulk_scenario = _t, imputation = _t, segment = _t, customer = _t, avatar_id = _t, spend_nok = _t, orders = _t, days_since_last_purchase = _t, channel_use = _t, age = _t, club_status = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"outlier_scenario", type text}, {"bulk_scenario", type text}, {"imputation", type text}, {"segment", type text}, {"customer", type text}, {"avatar_id", Int64.Type}, {"spend_nok", type number}, {"orders", Int64.Type}, {"days_since_last_purchase", Int64.Type}, {"channel_use", type text}, {"age", type text}, {"club_status", type text}}, "en-US"),
+				    #"M1 only" = Table.SelectRows(#"Changed Type", each [imputation] = "M1")
+				in
+				    #"M1 only"
+
+	annotation PBI_ResultType = Table
+

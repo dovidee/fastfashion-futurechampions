@@ -1,0 +1,118 @@
+table top_articles
+	lineageTag: 4c769388-4f41-4cf1-96cc-adc45966e1a2
+
+	measure 'Best-seller list column' =
+			VAR n = CALCULATE(COUNTROWS(top_articles), ALLSELECTED(top_articles))
+			VAR r = MAX(top_articles[rank_order])
+			VAR pos = CALCULATE(COUNTROWS(top_articles), ALLSELECTED(top_articles), top_articles[rank_order] <= r)
+			RETURN IF(HASONEVALUE(top_articles[rank_order]), IF(pos <= ROUNDUP(n / 2, 0), 1, 2))
+		formatString: 0
+		lineageTag: fa0cd12f-cd6a-4b65-90dd-44482315df22
+
+	column rank_label
+		dataType: string
+		lineageTag: 717df25d-cd2a-49fd-9cb8-8151f476d579
+		summarizeBy: none
+		sourceColumn: rank_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank_order
+		dataType: int64
+		displayOrdinal: 1
+		lineageTag: 1d532e3d-5606-445e-8962-562901ef2bb6
+		sourceColumn: rank_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column article_id
+		dataType: string
+		displayOrdinal: 2
+		lineageTag: e54dd292-aaf0-4de4-98ba-1c6bf6448e6e
+		summarizeBy: none
+		sourceColumn: article_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column article_name
+		dataType: string
+		displayOrdinal: 3
+		lineageTag: ec4caf29-fb90-4ec1-bb09-768412d870b9
+		summarizeBy: none
+		sourceColumn: article_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_type
+		dataType: string
+		displayOrdinal: 4
+		lineageTag: 873e0542-f978-47b7-851d-24e35274b776
+		summarizeBy: none
+		sourceColumn: product_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		displayOrdinal: 5
+		lineageTag: cc234c62-3098-49a3-a991-b0e405e8c053
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: int64
+		formatString: #,0
+		displayOrdinal: 6
+		lineageTag: 43f1c5e1-ff43-491b-804c-9621f7948a5b
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_nok
+		dataType: double
+		displayOrdinal: 7
+		lineageTag: cdc838c6-b4ba-43ca-b2ab-35554e15d776
+		sourceColumn: revenue_nok
+
+		annotation SummarizationSetBy = Automatic
+
+	column most_common_price_nok
+		dataType: double
+		displayOrdinal: 8
+		lineageTag: 532b8dcd-40c2-4d7e-b68c-e2a51d3fd8b1
+		sourceColumn: most_common_price_nok
+
+		annotation SummarizationSetBy = Automatic
+
+	column photo
+		dataType: string
+		displayOrdinal: 9
+		lineageTag: 560777c0-4b6b-48fd-b4b4-130bf4b882e3
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: photo
+
+		annotation SummarizationSetBy = Automatic
+
+	column index_group
+		dataType: string
+		displayOrdinal: 10
+		lineageTag: 79cfc159-64c0-4386-8187-6dd77583b43a
+		summarizeBy: none
+		sourceColumn: index_group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition top_articles = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [rank_label = _t, rank_order = _t, article_id = _t, article_name = _t, product_type = _t, department = _t, units_sold = _t, revenue_nok = _t, most_common_price_nok = _t, photo = _t, index_group = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"rank_label", type text}, {"rank_order", Int64.Type}, {"article_id", type text}, {"article_name", type text}, {"product_type", type text}, {"department", type text}, {"units_sold", Int64.Type}, {"revenue_nok", type number}, {"most_common_price_nok", type number}, {"photo", type text}, {"index_group", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

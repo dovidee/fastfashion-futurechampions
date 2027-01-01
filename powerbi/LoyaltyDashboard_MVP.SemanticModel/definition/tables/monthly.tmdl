@@ -1,0 +1,88 @@
+table monthly
+	lineageTag: 3702ea11-261e-480f-a8eb-f0e9c0860af3
+
+	measure 'Revenue (NOK)' = SUM(monthly[revenue_nok])
+		formatString: #,0
+		lineageTag: 2bb615f2-5ddc-4098-b887-e95427b3647e
+
+	measure 'Total orders' = SUM(monthly[orders])
+		formatString: #,0
+		lineageTag: 4f397d2f-c738-4b38-aa87-edbe19adf465
+
+	measure 'Average order value (NOK)' = DIVIDE([Revenue (NOK)], [Total orders])
+		formatString: #,0.0
+		lineageTag: befe3aa6-9ffa-4a85-a6dd-9651010592fb
+
+	measure 'Units sold' = SUM(monthly[units])
+		formatString: #,0
+		lineageTag: d5078b3c-7d19-434e-947d-7330c9f9b5e4
+
+	column month
+		dataType: string
+		lineageTag: def56462-3dd7-48ba-9ba6-a3aa3f11fa58
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		displayOrdinal: 1
+		lineageTag: f680066d-49ce-497f-b523-7119fb34e6df
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_nok
+		dataType: double
+		displayOrdinal: 2
+		lineageTag: 1fe6e0d2-0178-4cbc-ba74-604940a1b5ba
+		sourceColumn: revenue_nok
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders
+		dataType: int64
+		displayOrdinal: 3
+		lineageTag: df7fc39e-bbb5-41ff-81ed-5efb388d1262
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column customers
+		dataType: int64
+		displayOrdinal: 4
+		lineageTag: 4ac08d24-5c74-44fb-b292-593556d51f7c
+		sourceColumn: customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column units
+		dataType: int64
+		displayOrdinal: 5
+		lineageTag: a72e97a3-3e2e-47a9-9726-928304a55cad
+		sourceColumn: units
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_usage
+		dataType: string
+		displayOrdinal: 6
+		lineageTag: f80454a5-366c-43f0-89a0-b12dbd5fbb55
+		summarizeBy: none
+		sourceColumn: channel_usage
+
+		annotation SummarizationSetBy = Automatic
+
+	partition monthly = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [month = _t, channel = _t, channel_usage = _t, revenue_nok = _t, orders = _t, customers = _t, units = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"month", type text}, {"channel", type text}, {"channel_usage", type text}, {"revenue_nok", type number}, {"orders", Int64.Type}, {"customers", Int64.Type}, {"units", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

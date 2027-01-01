@@ -1,0 +1,34 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["monthly","channel_usage","kpi","departments","top_articles","rfm_segments","imputed_profile","customer_profiles","avatars","buckets","segment_risk","model_eval","index_groups","imputed_customers"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table monthly
+ref table channel_usage
+ref table kpi
+ref table departments
+ref table top_articles
+ref table rfm_segments
+ref table imputed_profile
+ref table customer_profiles
+ref table avatars
+ref table index_groups
+ref table buckets
+ref table segment_risk
+ref table model_eval
+ref table imputed_customers
+ref table outlier_scenarios
+ref table bulk_scenarios
+ref table imputations
+
+ref cultureInfo en-US
+

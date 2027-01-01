@@ -1,0 +1,5 @@
+*.csv
+*.pbix
+.claude/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

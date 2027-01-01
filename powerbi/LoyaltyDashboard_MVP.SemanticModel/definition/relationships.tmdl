@@ -1,0 +1,42 @@
+relationship 3cd2193d-e6dd-427f-8044-5927a9010991
+	fromColumn: customer_profiles.avatar_id
+	toColumn: avatars.avatar_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship f38ca765-ef4f-455d-b1c8-0998c77f14f8
+	fromColumn: top_articles.index_group
+	toColumn: index_groups.index_group
+
+relationship 01a6c59b-8a57-4ecc-ab7e-08d64be1f823
+	fromColumn: monthly.channel_usage
+	toColumn: channel_usage.channel_usage
+
+relationship rfm_segments_outlier_scenario_outlier_scenarios_outlier_scenario
+	fromColumn: rfm_segments.outlier_scenario
+	toColumn: outlier_scenarios.outlier_scenario
+
+relationship customer_profiles_outlier_scenario_outlier_scenarios_outlier_scenario
+	fromColumn: customer_profiles.outlier_scenario
+	toColumn: outlier_scenarios.outlier_scenario
+
+relationship rfm_segments_bulk_scenario_bulk_scenarios_bulk_scenario
+	fromColumn: rfm_segments.bulk_scenario
+	toColumn: bulk_scenarios.bulk_scenario
+
+relationship customer_profiles_bulk_scenario_bulk_scenarios_bulk_scenario
+	fromColumn: customer_profiles.bulk_scenario
+	toColumn: bulk_scenarios.bulk_scenario
+
+relationship rfm_segments_imputation_imputations_imputation
+	fromColumn: rfm_segments.imputation
+	toColumn: imputations.imputation
+
+relationship imputed_profile_imputation_imputations_imputation
+	fromColumn: imputed_profile.imputation
+	toColumn: imputations.imputation
+
+relationship imputed_customers_imputation_imputations_imputation
+	fromColumn: imputed_customers.imputation
+	toColumn: imputations.imputation
+

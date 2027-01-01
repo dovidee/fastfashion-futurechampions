@@ -1,0 +1,407 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection1",
+  "displayName": "The Business",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 720,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FBF6F0'"
+                  }
+                }
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'hm-frame.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "hm-frame1797124660098.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FBF6F0'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "bizMonthly",
+      "target": "bizRev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizMonthly",
+      "target": "bizOrders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizMonthly",
+      "target": "bizCust",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizMonthly",
+      "target": "bizOneTime",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizMonthly",
+      "target": "bizOmni",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizMonthly",
+      "target": "winInact",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizMonthly",
+      "target": "winAcc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizMonthly",
+      "target": "winRec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizMonthly",
+      "target": "winAuc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizMonthly",
+      "target": "winPrio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizMonthly",
+      "target": "cusImp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizMonthly",
+      "target": "winSeg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizUsage",
+      "target": "bizRev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizUsage",
+      "target": "bizOrders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizUsage",
+      "target": "bizCust",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizUsage",
+      "target": "bizOneTime",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizUsage",
+      "target": "bizOmni",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizUsage",
+      "target": "winInact",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizUsage",
+      "target": "winAcc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizUsage",
+      "target": "winRec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizUsage",
+      "target": "winAuc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizUsage",
+      "target": "winPrio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizUsage",
+      "target": "cusImp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizUsage",
+      "target": "winSeg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizChan",
+      "target": "bizRev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizChan",
+      "target": "bizOrders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizChan",
+      "target": "bizCust",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizChan",
+      "target": "bizOneTime",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizChan",
+      "target": "bizOmni",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizChan",
+      "target": "winInact",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizChan",
+      "target": "winAcc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizChan",
+      "target": "winRec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizChan",
+      "target": "winAuc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizChan",
+      "target": "winPrio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizChan",
+      "target": "cusImp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bizChan",
+      "target": "winSeg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "bizRev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "bizOrders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "bizCust",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "bizOneTime",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "bizOmni",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "winInact",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "winAcc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "winRec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "winAuc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "winPrio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "winSeg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "bizRev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "bizOrders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "bizCust",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "bizOneTime",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "bizOmni",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "winInact",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "winAcc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "winRec",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "winAuc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "winPrio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "cusImp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "bizMonthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "bizUsage",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cusImp",
+      "target": "bizChan",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "bizMonthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "bizUsage",
+      "type": "NoFilter"
+    },
+    {
+      "source": "winSeg",
+      "target": "bizChan",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "LoyaltyDashboard_MVP"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "aa498ff6-5b3e-49fb-829f-1245af27c62f"
+  }
+}

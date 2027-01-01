@@ -1,0 +1,141 @@
+/// Report Part 2a: decision tree on RFM variables; test set 16,078 customers; 80,388 analysed customers, 52,394 inactive (65.2%).
+table model_eval
+	lineageTag: de4708a7-8b0c-42e8-91f7-76f8acdf7f77
+
+	measure 'Model accuracy' = MAX(model_eval[accuracy])
+		formatString: 0.0%
+		lineageTag: aa8b4b19-b07b-44b3-b4cc-0390d2d273df
+
+	measure 'Baseline accuracy' = MAX(model_eval[baseline_accuracy])
+		formatString: 0.0%
+		lineageTag: 4e0a8ece-7181-472a-b593-3b5dbb1dcf43
+
+	measure 'Recall, inactive' = MAX(model_eval[recall_inactive])
+		formatString: 0.0%
+		lineageTag: 428cbf1f-57dc-4ae1-ae81-585bab95dea8
+
+	measure 'Model AUC' = MAX(model_eval[auc])
+		formatString: 0.000
+		lineageTag: e83966de-13d7-4955-9693-d62d65604dc7
+
+	measure 'Priority one-time buyers' = MAX(model_eval[priority_customers])
+		formatString: #,0
+		lineageTag: 1e0034bb-623c-495f-969b-fb766164e391
+
+	measure 'Priority inactive share' = MAX(model_eval[priority_inactive_share])
+		formatString: 0.0%
+		lineageTag: cd4afa29-5e54-4142-8e89-36b37bed9340
+
+	measure '90-day inactivity rate' = DIVIDE(MAX(model_eval[inactive_customers]), MAX(model_eval[analysed_customers]))
+		formatString: 0.0%
+		lineageTag: 9e6b5cfc-31d9-451a-9a28-6fdb36d68572
+
+	column test_customers
+		dataType: int64
+		lineageTag: 71196d93-45a6-483d-b544-0e3780540fa0
+		summarizeBy: none
+		sourceColumn: test_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column accuracy
+		dataType: double
+		displayOrdinal: 1
+		lineageTag: a12b1dbe-b500-48fe-b223-d1403cfaca91
+		summarizeBy: none
+		sourceColumn: accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	column baseline_accuracy
+		dataType: double
+		displayOrdinal: 2
+		lineageTag: 60cb732c-8799-43c2-91cb-1b504c5ddd99
+		summarizeBy: none
+		sourceColumn: baseline_accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	column recall_inactive
+		dataType: double
+		displayOrdinal: 3
+		lineageTag: 50fb1c84-fe3c-42c2-aaeb-5cc53a44eab9
+		summarizeBy: none
+		sourceColumn: recall_inactive
+
+		annotation SummarizationSetBy = Automatic
+
+	column precision_inactive
+		dataType: double
+		displayOrdinal: 4
+		lineageTag: dfee1461-7050-4b45-94a0-e666bb2394ce
+		summarizeBy: none
+		sourceColumn: precision_inactive
+
+		annotation SummarizationSetBy = Automatic
+
+	column f1_inactive
+		dataType: double
+		displayOrdinal: 5
+		lineageTag: 9665f062-9bef-46cc-b9a2-857a61209d43
+		summarizeBy: none
+		sourceColumn: f1_inactive
+
+		annotation SummarizationSetBy = Automatic
+
+	column auc
+		dataType: double
+		displayOrdinal: 6
+		lineageTag: 178e76f5-f778-4e2a-9728-d974b835c0cf
+		summarizeBy: none
+		sourceColumn: auc
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_customers
+		dataType: int64
+		displayOrdinal: 7
+		lineageTag: a6f76824-35c9-40c0-81bb-c1e5dc63ae74
+		summarizeBy: none
+		sourceColumn: priority_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_inactive_share
+		dataType: double
+		displayOrdinal: 8
+		lineageTag: 0a94e1bb-8af3-4679-87e5-027f3cbc4d77
+		summarizeBy: none
+		sourceColumn: priority_inactive_share
+
+		annotation SummarizationSetBy = Automatic
+
+	column analysed_customers
+		dataType: int64
+		displayOrdinal: 9
+		lineageTag: a0f21cf0-087a-4f29-beba-9fca3062e2f8
+		summarizeBy: none
+		sourceColumn: analysed_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column inactive_customers
+		dataType: int64
+		displayOrdinal: 10
+		lineageTag: 62a25e86-f9bb-45b2-a0be-f12fa11cab5f
+		summarizeBy: none
+		sourceColumn: inactive_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	partition model_eval = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMjQzMLdQ0lEy0DOH0mamRmDawgxCGRpCaGNTJL6RkQWUa2oOpC0MjC1Auk2NjC1NlGJjAQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [test_customers = _t, accuracy = _t, baseline_accuracy = _t, recall_inactive = _t, precision_inactive = _t, f1_inactive = _t, auc = _t, priority_customers = _t, priority_inactive_share = _t, analysed_customers = _t, inactive_customers = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"test_customers", Int64.Type}, {"accuracy", type number}, {"baseline_accuracy", type number}, {"recall_inactive", type number}, {"precision_inactive", type number}, {"f1_inactive", type number}, {"auc", type number}, {"priority_customers", Int64.Type}, {"priority_inactive_share", type number}, {"analysed_customers", Int64.Type}, {"inactive_customers", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

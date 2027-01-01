@@ -1,0 +1,13 @@
+/// Bulk scenario list for one slicer that filters both rfm_segments and customer_profiles
+table bulk_scenarios
+	lineageTag: c296ceec-edbf-43e0-ae7d-22715a5e4df6
+
+	column bulk_scenario
+		lineageTag: fbd32668-d25e-4a24-89fe-0c05042e9caf
+		isNameInferred
+		sourceColumn: rfm_segments[bulk_scenario]
+
+	partition bulk_scenarios = calculated
+		mode: import
+		source = DISTINCT(rfm_segments[bulk_scenario])
+

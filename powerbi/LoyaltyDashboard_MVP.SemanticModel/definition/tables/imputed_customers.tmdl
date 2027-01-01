@@ -1,0 +1,147 @@
+/// Top 22 spenders (sample) with at least one estimated value (age, club status or fashion news), one row per MICE imputation M1 to M5; *_m1 columns hold the M1 value for comparison.
+table imputed_customers
+	lineageTag: 6352afeb-24a7-415a-87f9-e4f2193d7605
+
+	measure 'Imputed customer spend (NOK)' = IF(HASONEVALUE(imputed_customers[customer]), MAX(imputed_customers[spend_nok]))
+		formatString: #,0
+		lineageTag: d0fd2194-029b-45c0-959c-3c1e7e6c1c47
+
+	measure 'Imputed age' = IF(HASONEVALUE(imputed_customers[customer]) && HASONEVALUE(imputed_customers[imputation]), VAR cur = SELECTEDVALUE(imputed_customers[age]) VAR base = SELECTEDVALUE(imputed_customers[age_m1]) VAR est = SELECTEDVALUE(imputed_customers[age_state]) = "Estimated value" RETURN IF(est && cur <> base, base & " → " & cur, cur & IF(est, " (est.)")))
+		lineageTag: 97578fdc-5e43-4717-929f-923e0688e7df
+
+	measure 'Imputed club status' = IF(HASONEVALUE(imputed_customers[customer]) && HASONEVALUE(imputed_customers[imputation]), VAR cur = SELECTEDVALUE(imputed_customers[club_status]) VAR base = SELECTEDVALUE(imputed_customers[club_m1]) VAR est = SELECTEDVALUE(imputed_customers[club_state]) = "Estimated value" RETURN IF(est && cur <> base, base & " → " & cur, cur & IF(est, " (est.)")))
+		lineageTag: d1e59e78-3cd7-4280-9500-0c977dc652ee
+
+	measure 'Imputed fashion news' = IF(HASONEVALUE(imputed_customers[customer]) && HASONEVALUE(imputed_customers[imputation]), VAR cur = SELECTEDVALUE(imputed_customers[fashion_news]) VAR base = SELECTEDVALUE(imputed_customers[fashion_m1]) VAR est = SELECTEDVALUE(imputed_customers[fashion_state]) = "Estimated value" RETURN IF(est && cur <> base, base & " → " & cur, cur & IF(est, " (est.)")))
+		lineageTag: ec2d2d0c-a2a6-4f14-a530-9f52edddd522
+
+	measure 'Imputed age colour' = VAR cur = SELECTEDVALUE(imputed_customers[age]) VAR base = SELECTEDVALUE(imputed_customers[age_m1]) RETURN IF(SELECTEDVALUE(imputed_customers[age_state]) = "Estimated value" && cur <> base, IF(cur > base, "#2E7D32", "#C62828"), "#2B1F22")
+		lineageTag: 2bc39f89-407b-443f-8691-5034cadca6af
+
+	measure 'Imputed club colour' = VAR cur = SELECTEDVALUE(imputed_customers[club_status]) VAR base = SELECTEDVALUE(imputed_customers[club_m1]) RETURN IF(SELECTEDVALUE(imputed_customers[club_state]) = "Estimated value" && cur <> base, IF(cur > base, "#C62828", "#C62828"), "#2B1F22")
+		lineageTag: f1c86039-102d-49c9-934e-bc68a625b1d0
+
+	measure 'Imputed fashion colour' = VAR cur = SELECTEDVALUE(imputed_customers[fashion_news]) VAR base = SELECTEDVALUE(imputed_customers[fashion_m1]) RETURN IF(SELECTEDVALUE(imputed_customers[fashion_state]) = "Estimated value" && cur <> base, IF(cur > base, "#C62828", "#C62828"), "#2B1F22")
+		lineageTag: e38b8d73-1fef-4894-96c5-52c2f0c48aed
+
+	measure 'Imputed table title' = IF(HASONEVALUE(imputed_customers[imputation]), "Customers with estimated values in imputation " & SELECTEDVALUE(imputed_customers[imputation]) & " (est. = estimated by MICE)", "Pick one imputation")
+		lineageTag: 69846b41-ba71-440f-8de2-267b22a07327
+
+	column customer
+		dataType: string
+		lineageTag: 7f9ddc83-6300-4e95-aeb5-7f06b4ba4546
+		summarizeBy: none
+		sourceColumn: customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend_nok
+		dataType: double
+		displayOrdinal: 1
+		lineageTag: c8eccd31-658f-4452-85d1-7868e9a99019
+		summarizeBy: none
+		sourceColumn: spend_nok
+
+		annotation SummarizationSetBy = Automatic
+
+	column imputation
+		dataType: string
+		displayOrdinal: 2
+		lineageTag: 482a33fb-010c-4031-b19a-9e9eb31b3b69
+		summarizeBy: none
+		sourceColumn: imputation
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: int64
+		displayOrdinal: 3
+		lineageTag: a50a2ea2-c699-4330-b2c4-bfad9f29622b
+		summarizeBy: none
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_m1
+		dataType: int64
+		displayOrdinal: 4
+		lineageTag: 0a310db7-2420-45bb-812c-6d9447dfeb96
+		summarizeBy: none
+		sourceColumn: age_m1
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_state
+		dataType: string
+		displayOrdinal: 5
+		lineageTag: e4d9ef32-e4c5-4862-a1ae-1e36b10abb32
+		summarizeBy: none
+		sourceColumn: age_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column club_status
+		dataType: string
+		displayOrdinal: 6
+		lineageTag: 88acafb3-cad4-432f-955a-aebbb77e04da
+		summarizeBy: none
+		sourceColumn: club_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column club_m1
+		dataType: string
+		displayOrdinal: 7
+		lineageTag: 55bd8d0f-a87f-49ac-858c-c4a591904111
+		summarizeBy: none
+		sourceColumn: club_m1
+
+		annotation SummarizationSetBy = Automatic
+
+	column club_state
+		dataType: string
+		displayOrdinal: 8
+		lineageTag: cb21c3f9-909e-41a9-93a8-9f3834222965
+		summarizeBy: none
+		sourceColumn: club_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column fashion_news
+		dataType: string
+		displayOrdinal: 9
+		lineageTag: 1001a192-bd4b-4b79-90cb-415a0ab2f82f
+		summarizeBy: none
+		sourceColumn: fashion_news
+
+		annotation SummarizationSetBy = Automatic
+
+	column fashion_m1
+		dataType: string
+		displayOrdinal: 10
+		lineageTag: ac92322a-d6aa-43cd-9555-162eec4b24a8
+		summarizeBy: none
+		sourceColumn: fashion_m1
+
+		annotation SummarizationSetBy = Automatic
+
+	column fashion_state
+		dataType: string
+		displayOrdinal: 11
+		lineageTag: a9c74c17-a529-4fb6-a420-bbaae49c8082
+		summarizeBy: none
+		sourceColumn: fashion_state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition imputed_customers = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("zZpNb+IwEED/CuJcRfF82PFxDz1uD71WPSAarSrRZdXSavffLzZrkxplBaGZ8WUIRfS9OMM4HufhYXn7e/Xya9Mv1u9vu+1L/7qA1ixvluzBmob2R9/DW6IUbt92zy+rXf+0+Fht3vv9X76td88fnw7u+/X29al/2h/ebX/2x5f8wePNOWTYB3AaZAxvjQY5DjRokFnuOofzY0eua7qUYWhTGPzXU+Sp1n3/432zet38OTm+yAEqcMAKHGjM4W67W6y34du7z06zqbCiSiwAzpBtTMpQ7lL475UZfDgGLzXPc4AKHLACB5rkkCvTtXgWxsfTtdZQ41Mmgk1h1ipdkONsbDTIhyugQY7TIWqQY/FrRcgxowFM10CudZDChbPQVWRQI+MY+YKp5ioB0hZgubEPCU0enRvkW5uC0JxSOEAFDjjJYfrEUuCpgiFg4SGIa0vnsR2sQyCFC2vu1DvNwiFnoqJDyEQyug5UgUNMRxR2CGRiy+54v2cxBaE1YeEAFThgBQ5UgQOPOQgsin1sDjHSsVwyp3Bhtf73cmahLsigRkY1MqmRWYxswsRHrafu2HaRaUmWZFAjx9Wm1yCTWLu9JIe8AhQhx5Rq0fumzdMrpCBT0ksHqMABK3CgChx4zGH+6dXElYfnYfFDSkFmQVY6QAUOWIEDVeDAGg5x8LG1g30Q8inMWqgLcl4Xi5NRjRzvP1TILEeOGW2cG/Zg2hTm7EOWZFAjoxqZxshztZ1LAZY79QOKHTQ2b6T5FITKaeEAkxwm9ztLPOriqYIrwBoOgWwcshtkYpeCTJuxdIC0AlN0yGVQ0YHy9rqeA+eNdkGHsO43HHo+eNp5mbUuF2RQI6MamdTILEfuIpna9rjtSzaFWbuKBRkmkYc/pqvwqHbipHviLHfiYTI36MAPdipsCkIVtXCITSXSdcj7RooOcYZVHgdOj3UJOkC4s+lov8K2Fz718mUdxkIB9BVQX4H0FUYfe5m/6RzvMx113TErz3wC/cuWQ4UCTFKYvCgt6KhKJ/3hZw2FwwMmbBuX9+TaFOZsPhZgSDOCNDg/YyQNztsJ0mBOe81fCX78Cw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [customer = _t, spend_nok = _t, imputation = _t, age = _t, age_m1 = _t, age_state = _t, club_status = _t, club_m1 = _t, club_state = _t, fashion_news = _t, fashion_m1 = _t, fashion_state = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"customer", type text}, {"spend_nok", type number}, {"imputation", type text}, {"age", Int64.Type}, {"age_m1", Int64.Type}, {"age_state", type text}, {"club_status", type text}, {"club_m1", type text}, {"club_state", type text}, {"fashion_news", type text}, {"fashion_m1", type text}, {"fashion_state", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

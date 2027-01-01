@@ -1,0 +1,426 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bizUsage",
+  "position": {
+    "x": 790,
+    "y": 134,
+    "z": 7000,
+    "height": 210,
+    "width": 470
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_usage"
+                    }
+                  },
+                  "Property": "channel_usage"
+                }
+              },
+              "queryRef": "channel_usage.channel_usage",
+              "nativeQueryRef": "channel_usage",
+              "active": true,
+              "displayName": "Channel use"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_usage"
+                    }
+                  },
+                  "Property": "Spend per customer (NOK)"
+                }
+              },
+              "queryRef": "channel_usage.Spend per customer (NOK)",
+              "nativeQueryRef": "Spend per customer (NOK)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_usage"
+                    }
+                  },
+                  "Property": "Orders per customer"
+                }
+              },
+              "queryRef": "channel_usage.Orders per customer",
+              "nativeQueryRef": "Orders per customer"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_usage"
+                    }
+                  },
+                  "Property": "Repeat rate, channel use"
+                }
+              },
+              "queryRef": "channel_usage.Repeat rate, channel use",
+              "nativeQueryRef": "Repeat rate, channel use"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_usage"
+                    }
+                  },
+                  "Property": "90-day inactivity, channel use"
+                }
+              },
+              "queryRef": "channel_usage.90-day inactivity, channel use",
+              "nativeQueryRef": "90-day inactivity, channel use"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_usage"
+                    }
+                  },
+                  "Property": "Customers by channel use"
+                }
+              },
+              "queryRef": "channel_usage.Customers by channel use",
+              "nativeQueryRef": "Customers by channel use",
+              "displayName": "Customers"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "channel_usage"
+                  }
+                },
+                "Property": "Customers by channel use"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'How do customers split across channels? Click a bar to filter the monthly chart and channel table'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2B1F22'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EADCCB'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5C0017'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "86D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "21bd3ebd17b8caffc021",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "channel_usage"
+              }
+            },
+            "Property": "channel_usage"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "49cbe299a84a874a61ce",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "channel_usage"
+              }
+            },
+            "Property": "Customers by channel use"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f406fb0bdd6f9e3e4b7d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "channel_usage"
+              }
+            },
+            "Property": "Spend per customer (NOK)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "edba0d6770dec289eef1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "channel_usage"
+              }
+            },
+            "Property": "Orders per customer"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c5337ae1720d04336581",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "channel_usage"
+              }
+            },
+            "Property": "Repeat rate, channel use"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "dd67c60af36656dead9e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "channel_usage"
+              }
+            },
+            "Property": "90-day inactivity, channel use"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
